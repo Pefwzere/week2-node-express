@@ -14,7 +14,7 @@ app.use((req, res, next) => {
 });
 
 // Serve the static homepage from the public folder.
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(__dirname));
 
 // GET / - API welcome route.
 app.get('/api', (req, res) => {
