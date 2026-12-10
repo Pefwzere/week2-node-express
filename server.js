@@ -7,15 +7,13 @@ const PORT = process.env.PORT || 3000;
 // Parse incoming JSON request bodies.
 app.use(express.json());
 
-// Bonus: custom middleware that logs every incoming request.
+// Bonus: log every incoming request.
 app.use((req, res, next) => {
   console.log(`${new Date().toISOString()} ${req.method} ${req.originalUrl}`);
   next();
 });
 
-// Serve the static homepage from the public folder.
-app.use(express.static(__dirname));
-
+// GET / - return the API welcome message, or the HTML homepage in a browser.
 app.get('/', (req, res) => {
   const accept = req.get('accept') || '';
 
@@ -23,9 +21,10 @@ app.get('/', (req, res) => {
     return res.sendFile(path.join(__dirname, 'index.html'));
   }
 
-  res.send('My Week 2 API!');
+  return res.send('My Week 2 API!');
 });
 
+// Serve other static files from the project folder.
 app.use(express.static(__dirname));
 
 // POST /user - accept a name and email, then greet the user.
@@ -44,7 +43,7 @@ app.post('/user', (req, res) => {
 
 // GET /user/:id - return a simple profile response for the supplied ID.
 app.get('/user/:id', (req, res) => {
-  res.status(200).json({ message: `User ${req.params.id} profile` });
+  return res.status(200).json({ message: `User ${req.params.id} profile` });
 });
 
 // Handle malformed JSON with a clear 400 response.
@@ -58,7 +57,7 @@ app.use((err, req, res, next) => {
 // General error handler.
 app.use((err, req, res, next) => {
   console.error(err.stack || err);
-  res.status(500).json({ error: 'Something went wrong on the server.' });
+  return res.status(500).json({ error: 'Something went wrong on the server.' });
 });
 
 app.listen(PORT, () => {
