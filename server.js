@@ -16,10 +16,17 @@ app.use((req, res, next) => {
 // Serve the static homepage from the public folder.
 app.use(express.static(__dirname));
 
-// GET / - API welcome route.
-app.get('/api', (req, res) => {
+app.get('/', (req, res) => {
+  const accept = req.get('accept') || '';
+
+  if (accept.includes('text/html')) {
+    return res.sendFile(path.join(__dirname, 'index.html'));
+  }
+
   res.send('My Week 2 API!');
 });
+
+app.use(express.static(__dirname));
 
 // POST /user - accept a name and email, then greet the user.
 app.post('/user', (req, res) => {
