@@ -13,20 +13,20 @@ npm install
 npm start
 ```
 
-The server uses `process.env.PORT` when it is set, and defaults to port `3000` otherwise. Open http://localhost:3000 in a browser to view the static homepage.
+The server uses `process.env.PORT` when it is set and defaults to port `3000`. Open http://localhost:3000 in a browser to view the homepage.
 
 ## API routes
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api` | Responds with `My Week 2 API!` |
+| GET | `/` | Responds with `My Week 2 API!` |
 | POST | `/user` | Accepts JSON containing `name` and `email`; responds with a greeting |
 | GET | `/user/:id` | Responds with `User [id] profile` |
 
-### Test the routes
+## Test the routes
 
 ```bash
-curl http://localhost:3000/api
+curl http://localhost:3000/
 curl http://localhost:3000/user/123
 curl -X POST http://localhost:3000/user \
   -H "Content-Type: application/json" \
